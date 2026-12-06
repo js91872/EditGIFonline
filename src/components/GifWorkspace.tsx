@@ -123,6 +123,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
       const decoded = await decodeGifFile(file);
       if (sequence !== loadSequence.current) return;
       setDrawingCrop(false);
+      cropStart.current = null;
       setCropDraft(null);
       setRawFrames(decoded.frames);
       setOrigDimensions({ width: decoded.width, height: decoded.height });
@@ -273,12 +274,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
     c.getContext("2d")?.putImageData(frame.imageData, 0, 0);
     c.toBlob((blob) => {
       if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `frame-${String(idx + 1).padStart(2, "0")}.png`;
-      a.click();
-      URL.revokeObjectURL(url);
+      download(blob, `frame-${String(idx + 1).padStart(2, "0")}.png`);
     }, "image/png");
   }
 
@@ -289,6 +285,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
           <button
             type="button"
             aria-describedby="local-editing-note"
+            disabled={isExporting}
             onClick={() => fileInputRef.current?.click()}
             className="choose-gif-button"
           >
@@ -615,6 +612,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
                 setOutputSize(null);
                 setMessage("");
               }}
+              aria-label="Reset adjustments"
               title="Reset adjustments"
               className="rounded-lg border border-slate-300 bg-white p-2.5 text-slate-600 hover:bg-slate-100"
             >
