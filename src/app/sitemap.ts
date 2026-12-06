@@ -1,3 +1,4 @@
+import { guides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
@@ -16,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/contact",
     "/terms",
+    "/guides",
+    ...guides.map(guide => "/guides/" + guide.slug),
     "/cookies",
   ];
 

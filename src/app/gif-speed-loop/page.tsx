@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ToolSchema } from "@/components/ToolSchema";
 import { pageMetadata } from "@/lib/page-metadata";
 import { GifWorkspace } from "@/components/GifWorkspace";
@@ -16,6 +17,7 @@ export default function GifSpeedLoopPage() {
 
       <GifWorkspace mode="speed" />
 
+      <p className="mt-4"><Link href="/guides/how-to-speed-up-a-gif/" className="underline text-blue-800">Read the illustrated walkthrough</Link></p>
       <ToolGuide
       kind="speed"
         title={"Speed, direction and GIF loops"}

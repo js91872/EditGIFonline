@@ -37,6 +37,7 @@ export default function HomePage() {
         </li>)}
       </ul>
     </section>
+    <p className="mt-4"><Link href="/guides/" className="underline text-blue-800">Browse illustrated GIF editing guides</Link></p>
     <ToolGuide
       kind="studio"
       title="How to edit an animated GIF in your browser"

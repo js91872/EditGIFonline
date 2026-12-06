@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ToolSchema } from "@/components/ToolSchema";
 import { pageMetadata } from "@/lib/page-metadata";
 import { GifWorkspace } from "@/components/GifWorkspace";
@@ -16,6 +17,7 @@ export default function TransparentGifPage() {
 
       <GifWorkspace mode="transparent" />
 
+      <p className="mt-4"><Link href="/guides/how-to-make-a-gif-transparent/" className="underline text-blue-800">Read the illustrated walkthrough</Link></p>
       <ToolGuide
       kind="transparent"
         title={"Remove a solid colour across every frame"}
