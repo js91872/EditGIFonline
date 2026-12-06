@@ -1,0 +1,9 @@
+declare module "gifenc" {
+  export function quantize(data: Uint8ClampedArray, colors: number, options: object): number[][];
+  export function applyPalette(data: Uint8ClampedArray, palette: number[][], format: string): Uint8Array;
+  export function GIFEncoder(): {
+    writeFrame(pixels: Uint8Array, width: number, height: number, options: object): void;
+    finish(): void;
+    bytes(): Uint8Array<ArrayBuffer>;
+  };
+}
