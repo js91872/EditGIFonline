@@ -158,3 +158,9 @@ body{background:var(--bg)}
   .tool-glass-card .art-tick span{padding-inline:.12rem;font-size:.6rem}
   .tool-glass-card .art-mini-frame{padding:2px}
 }
+
+/* Keep navigation and compact tool illustrations usable on small screens. */
+@media(max-width:1020px) and (min-width:851px){.site-tool-nav{flex-wrap:wrap;justify-content:flex-end}.site-nav-inner{align-items:flex-start}}
+@media(max-width:380px){.tool-catalogue{padding:.75rem}.tool-glass-card{grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:.55rem}.tool-glass-card .guide-art{gap:2px;padding:3px;overflow:hidden}.tool-glass-card .art-frames,.tool-glass-card .art-timeline{gap:1px}.tool-glass-card .art-mini-frame{padding:1px}.tool-glass-card .art-stack{transform:scale(.65);transform-origin:center}.tool-glass-card .art-tick span{font-size:.55rem;padding-inline:1px}}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #1954db;outline-offset:3px}
+.guide-detail{overflow-wrap:anywhere}
