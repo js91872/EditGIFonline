@@ -148,10 +148,22 @@ body{background:var(--bg)}
 .art-mini-frame:nth-child(3) i{transform:translateX(2px)}
 @media(max-width:720px){
   .guide-lead{grid-template-columns:1fr;gap:.8rem}
-  .tool-card-grid{
-    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(77%,15rem);
-    gap:.65rem;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;
-    padding:.25rem .2rem .6rem;scrollbar-width:thin;scrollbar-color:#839fce transparent;
-  }
-  .tool-card-grid>li,.tool-card-grid>li:nth-child(n+4){grid-column:auto;scroll-snap-align:start}
+  .tool-card-grid{grid-template-columns:minmax(0,1fr);gap:.65rem}
+  .tool-card-grid>li,.tool-card-grid>li:nth-child(n+4){grid-column:1}
+  .tool-glass-card{grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:.8rem;row-gap:.25rem;padding:.7rem}
+  .tool-glass-card .guide-art{grid-column:1;grid-row:1/3;margin:0;align-self:center;min-width:0}
+  .tool-glass-card>strong{grid-column:2;align-self:end;line-height:1.3}
+  .tool-glass-card>span{grid-column:2;align-self:start;margin-top:0;line-height:1.45}
+  .tool-glass-card .art-side{min-width:0}
+  .tool-glass-card .art-tick span{padding-inline:.12rem;font-size:.6rem}
+  .tool-glass-card .art-mini-frame{padding:2px}
 }
+
+/* Keep navigation and compact tool illustrations usable on small screens. */
+@media(max-width:1020px) and (min-width:851px){.site-tool-nav{flex-wrap:wrap;justify-content:flex-end}.site-nav-inner{align-items:flex-start}}
+@media(max-width:380px){.tool-catalogue{padding:.75rem}.tool-glass-card{grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:.55rem}.tool-glass-card .guide-art{gap:2px;padding:3px;overflow:hidden}.tool-glass-card .art-frames,.tool-glass-card .art-timeline{gap:1px}.tool-glass-card .art-mini-frame{padding:1px}.tool-glass-card .art-stack{transform:scale(.65);transform-origin:center}.tool-glass-card .art-tick span{font-size:.55rem;padding-inline:1px}}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #1954db;outline-offset:3px}
+.guide-detail{overflow-wrap:anywhere}
+
+.brand-gif{display:inline-block;background:#1954db;color:white;border-radius:4px;padding:0 .22em;line-height:1.25;letter-spacing:0}
+.site-wordmark{gap:.4rem}

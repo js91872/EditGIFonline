@@ -3,7 +3,7 @@ import { SITE_NAME, SITE_URL } from "./site";
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   return {
-    title: path === "/" ? { absolute: SITE_NAME } : title,
+    title: path === "/" ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

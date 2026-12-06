@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "postbuild": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true}); require('node:fs').cpSync('out', 'dist', {recursive:true})\""
+    "postbuild": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true}); require('node:fs').cpSync('out', 'dist', {recursive:true})\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "fflate": "^0.8.2",
