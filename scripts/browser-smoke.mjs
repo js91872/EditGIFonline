@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { GIFEncoder } from 'gifenc';
-import { parseGIF, decompressFrames } from 'gifuct-js';
+import gifenc from 'gifenc';
+const { GIFEncoder } = gifenc;
+import gifuct from 'gifuct-js';
+const { parseGIF, decompressFrames } = gifuct;
 import { unzipSync } from 'fflate';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -73,7 +75,9 @@ try{
  assert.equal(resized.gif.lsd.width,8);assert.equal(resized.gif.lsd.height,6);
  await open('/gif-speed-loop/');
  await page.getByLabel('Reverse frames').check();
- await page.locator('#gif-speed').fill('2');
+ await page.locator('#gif-speed').focus();
+ await page.locator('#gif-speed').press('Home');
+ for(let i=0;i<7;i++)await page.locator('#gif-speed').press('ArrowRight');
  await page.locator('#gif-repeat').fill('2');
  const speed=decode(await download('Download Edited GIF'));
  assert.equal(speed.frames.length,3);assert(speed.frames.every(f=>f.delay===50));
