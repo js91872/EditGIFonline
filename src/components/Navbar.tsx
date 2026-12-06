@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import brandMark from "@/app/icon.png";
 import { SITE_NAME } from "@/lib/site";
 import { usePathname } from "next/navigation";
 
@@ -32,8 +31,8 @@ export function Navbar() {
     }}>
       <div className="site-nav-inner mx-auto max-w-6xl px-4 py-3.5">
         <Link href="/" onClick={() => setOpenPath(null)} className="site-wordmark">
-          <Image src={brandMark} alt="" width={36} height={36} className="site-brand-mark" loading="eager" />
-          <span>{SITE_NAME}</span>
+          <Image src="/brand-mark.svg" alt="" width={36} height={36} className="site-brand-mark" loading="eager" />
+          <span aria-label={SITE_NAME}>Edit <span className="brand-gif">GIF</span> Online</span>
         </Link>
         <button type="button" ref={toggle} className="mobile-nav-toggle" aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open} aria-controls="gif-navigation" onClick={() => setOpenPath(open ? null : pathname)}>
