@@ -14,7 +14,7 @@ const tools = [
   { kind: "crop" as const, path: "/crop-resize-gif/", label: "Crop or resize a GIF", text: "Trim unwanted edges or change an animation’s pixel dimensions." },
   { kind: "speed" as const, path: "/gif-speed-loop/", label: "Change GIF speed or looping", text: "Speed up, slow down, reverse or repeat an animation." },
   { kind: "transparent" as const, path: "/transparent-gif/", label: "Remove a GIF background", text: "Replace a solid colour with transparency." },
-  { kind: "split" as const, path: "/split-gif-frames/", label: "Extract PNG frames", text: "Save one frame or download the full sequence in a ZIP." },
+  { kind: "split" as const, path: "/split-gif-frames/", label: "Extract frames from a GIF", text: "Save one PNG image or get every frame in a ZIP." },
 ];
 
 export default function HomePage() {

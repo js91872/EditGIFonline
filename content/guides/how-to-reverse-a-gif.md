@@ -1,4 +1,4 @@
-Reverse a GIF when you want the animation to play backwards. Choose a boomerang when you want the original forward action followed by a return toward the starting pose. They serve different jobs. A reversed progress bar can look like a countdown, while a boomerang can make a simple gesture repeat smoothly. The best result starts with a source that looks natural in the direction you want to show.
+You can reverse a GIF online for free in the Speed & Loop tool when you want the animation to play backwards. Choose a boomerang when you want the original forward action followed by a return toward the starting pose. They serve different jobs. A reversed progress bar can look like a countdown, while a boomerang can make a simple gesture repeat smoothly. The best result starts with a source that looks natural in the direction you want to show.
 
 ## Watch the source pass all the way through
 

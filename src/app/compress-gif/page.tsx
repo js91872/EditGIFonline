@@ -12,7 +12,7 @@ export default function CompressGifPage() {
       <ToolSchema path="/compress-gif/" title="Compress GIF Online" description={metadata.description ?? ""} />
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Compress a GIF online</h1>
-        <p className="mt-1.5 text-sm text-slate-600 sm:text-base">Set a size limit for email, Discord or another app. The GIF compressor runs in your browser and shows whether the exported file meets your target.</p>
+        <p className="mt-1.5 text-sm text-slate-600 sm:text-base">Make an animated GIF file smaller for email, Discord or another app. Set a size target and check the measured result in your browser.</p>
       </div>
 
       <GifWorkspace mode="compress" />
@@ -39,6 +39,10 @@ export default function CompressGifPage() {
   {
     "question": "What if the output is bigger than the source?",
     "answer": "Use the original if it already fits. Otherwise try a smaller crop or a lower frame count."
+  },
+  {
+    "question": "Can I compress an animated GIF without losing quality?",
+    "answer": "A smaller export can change colours, detail, dimensions or motion. Crop unused space first, make small adjustments and compare the downloaded GIF with the original."
   }
 ]}
         links={[

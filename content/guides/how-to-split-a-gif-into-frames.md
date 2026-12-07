@@ -1,4 +1,4 @@
-Split a GIF into PNG frames when you need a still from an animation or when you want to inspect the full sequence. A frame extractor can give you one PNG for a help article, a numbered archive for review, or a series of reference images for another editor. Choose the output that matches the job. Saving a whole archive is useful when order matters, but it is unnecessary when you already know which still you need.
+Extract frames from a GIF when you need one image from an animation or want to inspect the full sequence. A GIF frame extractor can give you one PNG for a help article, a numbered archive for review, or a series of reference images for another editor. Choose the output that matches the job. Saving a whole archive is useful when order matters, but it is unnecessary when you already know which still you need.
 
 ## Open the GIF and pause the preview
 
@@ -6,9 +6,9 @@ Choose your file and look at the number of decoded frames. Pause the animation s
 
 If you need a still to explain a software step, prefer a clear moment after the action completes. A mouse pointer in mid-motion or a half-open menu can make an otherwise useful frame confusing. Check the previous and following frames before you pick an image. A neighboring frame might show a more readable tooltip or leave a control uncovered.
 
-## Download one frame or the whole sequence
+## Get one frame from the GIF or extract them all
 
-Use the numbered PNG button for the still you want. Save a single image if the goal is a thumbnail, instruction step or reference image. If you want to review the motion, compare artifacts between many frames, or hand the sequence to a teammate, download all as ZIP. The files inside are numbered with leading zeroes so an alphabetical sort preserves playback order.
+Use the numbered PNG button for the still you want. To extract a single frame from a GIF, save that image rather than the full archive. It can become a thumbnail, instruction step or reference image. If you want to review the motion, compare artifacts between many frames, or hand the sequence to a teammate, download all as ZIP. The files inside are numbered with leading zeroes so an alphabetical sort preserves playback order.
 
 Unzip to a new folder and open the first, middle and final images. If you are using them in a document, choose the still with the cleanest subject position and add a caption that explains what the viewer is seeing. Keep the original GIF alongside the folder when timing or loop behaviour matters. A PNG still stores the picture and transparency but not the delay with which the source viewer displays that frame.
 

@@ -1,4 +1,4 @@
-To compress a GIF, start with the dimensions and frame count the viewer actually needs. Use a target size when you know the file must fit an upload limit. Otherwise, compare a few restrained exports and pick the smallest one that preserves the detail and motion you care about. Colour reduction, scaling and frame reduction affect different things, so it helps to know which compromise you are making before you download.
+If you are wondering how to make a GIF file smaller, start with the dimensions and frame count the viewer actually needs. Use a target size when you know the file must fit an upload limit. Otherwise, compare a few restrained exports and pick the smallest one that preserves the detail and motion you care about. No compressor can guarantee a smaller GIF without any quality change; colour reduction, scaling and frame reduction affect different things, so it helps to know which compromise you are making before you download.
 
 ## Establish the size you need
 

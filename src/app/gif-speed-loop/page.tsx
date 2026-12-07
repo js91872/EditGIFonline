@@ -12,12 +12,12 @@ export default function GifSpeedLoopPage() {
       <ToolSchema path="/gif-speed-loop/" title="Change GIF Speed, Reverse or Loop a GIF" description={metadata.description ?? ""} />
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Change GIF speed, direction or looping</h1>
-        <p className="mt-1.5 text-sm text-slate-600 sm:text-base">Set a speed multiplier, reverse playback, make a boomerang or change the GIF loop count. Your animation stays on your device.</p>
+        <p className="mt-1.5 text-sm text-slate-600 sm:text-base">Change playback speed, reverse a GIF online for free, make a boomerang or set its loop count. Your animation stays on your device.</p>
       </div>
 
       <GifWorkspace mode="speed" />
 
-      <p className="mt-4"><Link href="/guides/how-to-speed-up-a-gif/" className="underline text-blue-800">Read the illustrated walkthrough</Link></p>
+      <p className="mt-4"><Link href="/guides/how-to-speed-up-a-gif/" className="underline text-blue-800">Read the speed guide</Link> or <Link href="/guides/how-to-reverse-a-gif/" className="underline text-blue-800">learn how to reverse a GIF</Link>.</p>
       <ToolGuide
       kind="speed"
         title={"Speed, direction and GIF loops"}
