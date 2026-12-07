@@ -4,8 +4,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   applyTransforms,
   createSampleFrames,
-  decodeGifFile,
-  encodeGifBlob,
   GifFrame,
   Crop,
 } from "@/lib/gif-engine";
@@ -21,7 +19,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
   const [rawFrames, setRawFrames] = useState<GifFrame[]>([]);
   const [origDimensions, setOrigDimensions] = useState({ width: 360, height: 220 });
   const [fileName, setFileName] = useState("sample-animation.gif");
-  const [origFileSize, setOrigFileSize] = useState<number>(0);
+  const [origFileSize, setOrigFileSize] = useState<number | null>(null);
 
   const [targetWidth, setTargetWidth] = useState(360);
   const [targetHeight, setTargetHeight] = useState(220);
@@ -53,9 +51,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    const sample = createSampleFrames(360, 220);
-    setRawFrames(sample);
-    setOrigFileSize(encodeGifBlob(sample).size);
+    setRawFrames(createSampleFrames(360, 220));
   }, []);
 
   const frameBudget = Math.ceil(rawFrames.length / dropFrameStep);
@@ -119,7 +115,10 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
   async function handleFileUpload(file: File) {
     if (isExporting) return;
     const sequence = ++loadSequence.current;
+    setMessage("Opening GIF…");
     try {
+      const { decodeGifFile } = await import("@/lib/gif-decode");
+      if (sequence !== loadSequence.current) return;
       const decoded = await decodeGifFile(file);
       if (sequence !== loadSequence.current) return;
       setDrawingCrop(false);
@@ -210,6 +209,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
     setMessage("");
     setOutputSize(null);
     try {
+      const { encodeGifBlob } = await import("@/lib/gif-encode");
       await new Promise(resolve => setTimeout(resolve, 30));
       let current = encodeGifBlob(processedFrames, { maxColors, loopCount });
       const limit = targetKB * 1024;
@@ -295,7 +295,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/gif"
+            accept=".gif,image/gif"
             className="hidden"
             onChange={event => {
               const file = event.currentTarget.files?.[0];
@@ -316,7 +316,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="preview-bay flex flex-col items-center justify-center rounded-lg border border-slate-200 p-4 checkerboard lg:col-span-7" onDragOver={event=>event.preventDefault()} onDrop={event=>{ event.preventDefault(); const file=event.dataTransfer.files[0]; if(file) void handleFileUpload(file); }}>
           <div className="crop-stage">
-            <canvas ref={canvasRef} aria-label={drawingCrop ? "Original GIF frame for crop selection" : "GIF frame preview"}
+            <canvas ref={canvasRef} width={360} height={220} role="img" aria-label={drawingCrop ? "Original GIF frame for crop selection" : "GIF frame preview"}
               className={drawingCrop ? "is-cropping" : undefined}
               onPointerDown={event=>{if(drawingCrop){event.currentTarget.setPointerCapture(event.pointerId);cropStart.current=cropPoint(event);}}}
               onPointerMove={event=>dragCrop(event)}
@@ -335,7 +335,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
               type="button"
               disabled={!processedFrames.length}
               onClick={() => setIsPlaying(!isPlaying)}
-              className="rounded p-1 text-slate-700 hover:bg-slate-100"
+              className="grid size-11 shrink-0 place-items-center rounded text-slate-700 hover:bg-slate-100"
               aria-label={isPlaying ? "Pause" : "Play"}
             >
               {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
@@ -343,6 +343,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
             <input
               type="range"
               aria-label="Preview frame"
+              aria-valuetext={processedFrames.length ? `Frame ${currentFrameIdx % processedFrames.length + 1} of ${processedFrames.length}` : undefined}
               disabled={!processedFrames.length}
               min={0}
               max={Math.max(0, processedFrames.length - 1)}
@@ -360,7 +361,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
           <dl className="preview-stats">
             <div><dt>Canvas</dt><dd>{targetWidth} × {targetHeight}</dd></div>
             <div><dt>Frames</dt><dd>{processedFrames.length}</dd></div>
-            <div><dt>Input</dt><dd>{(origFileSize / 1024).toFixed(1)} KiB</dd></div>
+            <div><dt>Input</dt><dd>{origFileSize === null ? "Sample" : (origFileSize / 1024).toFixed(1) + " KiB"}</dd></div>
             <div><dt>Last export</dt><dd>{outputSize === null ? "—" : (outputSize / 1024).toFixed(1) + " KiB"}</dd></div>
           </dl>
         </div>
@@ -585,7 +586,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
               type="button"
               onClick={mode === "split" ? handleZip : handleExportGif}
               disabled={isExporting || !processedFrames.length}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 min-h-11 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
             >
               <Download className="h-4 w-4" />
               {isExporting ? "Preparing download…" : mode === "split" ? "Download all as ZIP" : "Download Edited GIF"}
@@ -614,7 +615,7 @@ export function GifWorkspace({ mode }: GifWorkspaceProps) {
               }}
               aria-label="Reset adjustments"
               title="Reset adjustments"
-              className="rounded-lg border border-slate-300 bg-white p-2.5 text-slate-600 hover:bg-slate-100"
+              className="grid size-11 shrink-0 place-items-center rounded-lg border border-slate-300 bg-white p-2.5 text-slate-600 hover:bg-slate-100"
             >
               <RotateCcw className="h-4 w-4" />
             </button>

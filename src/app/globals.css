@@ -187,3 +187,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .guide-index-grid a:hover{border-color:#1954db}
 .guide-index-grid h2{padding:.75rem .85rem 0;font-weight:700;color:#1746b2}
 .guide-index-grid p{padding:.3rem .85rem .85rem;color:var(--muted);font-size:.91rem}
+
+@media (max-width: 1023px) {
+  .preview-bay { position: static; }
+}

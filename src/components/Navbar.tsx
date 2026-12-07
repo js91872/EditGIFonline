@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/gif-speed-loop/", label: "Speed & Loop" },
   { href: "/transparent-gif/", label: "Transparent BG" },
   { href: "/split-gif-frames/", label: "Split Frames" },
+  { href: "/guides/", label: "Guides" },
 ];
 
 export function Navbar() {
@@ -38,10 +39,11 @@ export function Navbar() {
           aria-expanded={open} aria-controls="gif-navigation" onClick={() => setOpenPath(open ? null : pathname)}>
           <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
         </button>
-        <nav id="gif-navigation" aria-label="GIF tools" className="site-tool-nav" data-open={open}>
+        <nav id="gif-navigation" aria-label="Main navigation" className="site-tool-nav" data-open={open}>
           {NAV_LINKS.map(item => (
             <Link key={item.href} href={item.href} onClick={() => setOpenPath(null)}
               aria-current={pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}
+              prefetch={false}
               className="tool-link rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
               {item.label}
             </Link>

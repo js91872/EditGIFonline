@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "./site";
 
-export function pageMetadata(path: string, title: string, description: string): Metadata {
+export function pageMetadata(path: string, title: string, description: string, articleImage?: string): Metadata {
   return {
     title: path === "/" ? { absolute: title } : title,
     description,
@@ -11,8 +11,10 @@ export function pageMetadata(path: string, title: string, description: string): 
       description,
       url: new URL(path, SITE_URL).href,
       siteName: SITE_NAME,
-      type: "website",
+      ...(articleImage ? { type: "article", images: [{ url: articleImage, width: 960, height: 460 }] } : { type: "website" }),
     },
-    twitter: { card: "summary", title, description },
+    twitter: articleImage
+      ? { card: "summary_large_image", title, description, images: [articleImage] }
+      : { card: "summary", title, description },
   };
 }

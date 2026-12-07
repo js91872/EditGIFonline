@@ -11,7 +11,7 @@ export async function generateMetadata({params}: Props) {
   const { slug } = await params;
   const guide = guides.find(entry => entry.slug === slug);
   if (!guide) notFound();
-  return pageMetadata("/guides/" + slug + "/", guide.title, guide.description);
+  return pageMetadata("/guides/" + slug + "/", guide.title, guide.description, `/guides/${guide.art}-example.webp`);
 }
 
 const artCaptions: Record<string,[string,string]> = {
@@ -51,14 +51,23 @@ export default async function GuidePage({params}: Props) {
     url, mainEntityOfPage:url, image:SITE_URL + image + "-example.webp",
     publisher:{"@type":"Organization", name:"Edit GIF Online", url:SITE_URL},
   };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+      { "@type": "ListItem", position: 2, name: "GIF guides", item: SITE_URL + "/guides/" },
+      { "@type": "ListItem", position: 3, name: guide.title, item: url },
+    ],
+  };
   return <article className="guide-article">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replaceAll("<","\\u003c")}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify([schema, breadcrumbs]).replaceAll("<","\\u003c")}}/>
     <nav aria-label="Breadcrumb" className="guide-crumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/guides/">GIF guides</Link></nav>
     <h1>{guide.title}</h1>
     <p className="guide-summary">{guide.description}</p>
     <Link className="choose-gif-button guide-cta" href={guide.tool}>{guide.label}</Link>
     <figure>
-      <img src={image + "-example.webp"} alt={picture} width={960} height={460} />
+      <img src={image + "-example.webp"} alt={picture} width={960} height={460} decoding="async" />
       <figcaption>{picture}</figcaption>
     </figure>
     {sections.map((section,index) => section.heading

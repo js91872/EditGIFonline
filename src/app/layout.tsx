@@ -19,9 +19,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only">Skip to GIF tools</a>
+        <a href="#main" className="sr-only focus:not-sr-only">Skip to main content</a>
         <Navbar />
-        <main id="main" className="page-shell mx-auto w-full max-w-6xl flex-1 px-4">{children}</main>
+        <main id="main" tabIndex={-1} className="page-shell mx-auto w-full max-w-6xl flex-1 px-4">{children}</main>
         <Footer />
       </body>
     </html>
