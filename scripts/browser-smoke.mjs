@@ -101,12 +101,21 @@ try{
   await page.goto(base+'/');
   const layout=await page.evaluate(()=>{
    const cards=[...document.querySelectorAll('.tool-glass-card')].map(e=>e.getBoundingClientRect().toJSON());
-   return {cards,overflow:document.documentElement.scrollWidth>innerWidth};
+   const scenes=[...document.querySelectorAll('.tool-glass-card .art-scene')]
+    .map(e=>e.getBoundingClientRect().toJSON());
+   const framesFit=[...document.querySelectorAll('.tool-glass-card .art-mini-frame')].every(e=>{
+    const frame=e.getBoundingClientRect();
+    const side=e.closest('.art-side').getBoundingClientRect();
+    return frame.left>=side.left-1 && frame.right<=side.right+1;
+   });
+   return {cards,scenes,framesFit,overflow:document.documentElement.scrollWidth>innerWidth};
   });
   assert(!layout.overflow,'Page overflows at '+width);
   if(width<=720){
    assert(layout.cards.every((c,i)=>i===0||c.top>=layout.cards[i-1].bottom-1),'Cards not vertically stacked');
    assert(layout.cards.every(c=>c.width>c.height),'Cards not horizontal');
+   assert(layout.scenes.every(({width,height})=>Math.abs(width-height*4/3)<1),'Card illustrations lose their proportions');
+   assert(layout.framesFit,'Frame sequence overflows its illustration');
   }
  }
  assert.deepEqual(errors,[],'Browser errors');
