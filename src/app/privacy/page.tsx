@@ -6,7 +6,7 @@ export const metadata = pageMetadata("/privacy/", "Privacy Policy", "How Edit GI
 export default function PrivacyPage() {
   return <article className="trust">
     <h1>Privacy Policy</h1>
-    <p>Effective 6 December 2026</p>
+    <p>Updated 7 December 2026</p>
     <p>This policy describes how Edit GIF Online, operated by Jaspal Singh, handles information when you use the website or contact us.</p>
     <h2>Files you edit</h2>
     <p>The editor processes the files you open in your browser. It does not send your original files, edits or exports to our servers. Exported files are saved on your device when you download them. If you attach a file to a support email, it is handled as correspondence and leaves your device through your email provider.</p>
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <h2>Support and correspondence</h2>
     <p>If you email us, we receive your address and the information you choose to share. We use it to respond, investigate issues and keep a record of relevant requests. Our email provider processes messages to deliver and store them. We keep correspondence as long as needed for these purposes or as required by applicable law.</p>
     <h2>Cookies, analytics and advertising</h2>
-    <p>The GIF editor currently includes no advertising or analytics trackers. The private preview host may use cookies or similar technologies for sign-in and security. See the <a href="/cookies/">Cookie Policy</a> for details.</p>
+    <p>The GIF editor currently includes no advertising or analytics trackers. Cloudflare may set the <code>__cf_bm</code> security cookie on the public site to help detect automated traffic and prevent abuse. The private preview host may use cookies or similar technologies for sign-in and security. See the <a href="/cookies/">Cookie Policy</a> for details.</p>
     <h2>Your privacy choices</h2>
     <p>Depending on applicable law, you may have rights to access, correct or delete personal information, or to object to or restrict certain processing. Contact us to make a request or ask about information we hold. We may need to verify your identity before acting on a request.</p>
     <h2>Contact and updates</h2>
