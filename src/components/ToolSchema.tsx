@@ -15,7 +15,7 @@ export function ToolSchema({ path, title, description }: { path: string; title: 
     offers: { "@type": "Offer", price: 0, priceCurrency: "USD" }
   };
   const details = path === "/" ? {
-    "@type": "WebSite", "@id": websiteId, name: SITE_NAME, url: homepage,
+    "@type": "WebSite", "@id": websiteId, name: SITE_NAME, alternateName: "EditGIFOnline", url: homepage,
   } : {
     "@type": "BreadcrumbList", "@id": url + "#breadcrumbs", itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: homepage },
