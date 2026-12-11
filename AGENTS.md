@@ -1,0 +1,3 @@
+# Contributor and AI agent instructions
+
+All work must follow [GOOGLE_COMPLIANCE.md](GOOGLE_COMPLIANCE.md). Treat its release gate as mandatory. Audit existing routes and functionality before adding pages. Preserve existing useful URLs, privacy-first browser processing, branding and hosting. Do not create keyword-variant pages or mass-generate content. Document actual verification and unrun checks in every relevant PR. Run the available build and typecheck and applicable regression tests; add missing checks rather than claiming they exist. Obtain owner approval before production release, material URL changes, expansion or monetization. Never bypass the quality gate for SEO targets.
