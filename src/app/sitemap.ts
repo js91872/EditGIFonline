@@ -8,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   const routes = [
     "",
+    "/add-text-to-gif",
+    "/trim-gif",
+    "/remove-gif-frames",
+    "/rotate-gif",
     "/compress-gif",
     "/crop-resize-gif",
     "/gif-speed-loop",
@@ -26,3 +30,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}/`,
   }));
 }
+

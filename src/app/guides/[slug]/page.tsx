@@ -18,6 +18,10 @@ const artCaptions: Record<string,[string,string]> = {
   workflow: ["Three frames from an original animated sample show a moving subject.", "Illustrated workflow from opening a file through preview to final export."],
   compression: ["The same sample rendered at full size and at a smaller resolution with fewer colours.", "Diagram of four ways to reduce GIF size: crop, scale, palette and frame count."],
   discord: ["Original sample previewed as a larger chat attachment and as a small square icon.", "Diagram showing how to choose a target for a chat attachment or custom emoji."],
+  text: ["A single caption sits above the hills on the right.", "Compare the top and bottom positions against different backgrounds."],
+  trim: ["A strip of six frames with the outer two marked for trimming.", "Frames 4 through 15 span 0.18 to 0.90 seconds in the sample."],
+  frames: ["Removing the bright third frame leaves the motion on either side intact.", "The source numbers stay fixed even when preview numbers change."],
+  rotate: ["The same landscape before and after a clockwise quarter turn.", "A horizontal flip swaps left and right while keeping the sky above the hills."],
   crop: ["A marked source frame and the matching crop made from that same image.", "Diagram showing left and top offsets and crop width and height."],
   resize: ["One sample image shown at two different pixel dimensions with the same proportions.", "Diagram showing how a 2:1 image keeps its proportions when reduced by half."],
   speed: ["Consecutive frames from the sample, with the same visual movement at two playback speeds.", "Diagram of the same frame sequence with 100 ms and 50 ms delays."],
@@ -34,6 +38,10 @@ const references: Partial<Record<string, [string, string][]>> = {
   ],
   speed: [["GIF89a specification","https://giflib.sourceforge.net/gifstandard/GIF89a.html"]],
   loop: [["GIF89a specification","https://giflib.sourceforge.net/gifstandard/GIF89a.html"]],
+  text: [["W3C guidance on text contrast","https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"]],
+  trim: [["GIF89a specification — Graphic Control Extension","https://www.w3.org/Graphics/GIF/spec-gif89a.txt"]],
+  frames: [["GIF89a specification — frame disposal and timing","https://www.w3.org/Graphics/GIF/spec-gif89a.txt"]],
+  rotate: [["MDN Canvas rotation and axes","https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/rotate"]],
   transparent: [["MDN image format guide","https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"]],
   split: [["GIF89a specification","https://giflib.sourceforge.net/gifstandard/GIF89a.html"]],
 };
@@ -82,3 +90,4 @@ export default async function GuidePage({params}: Props) {
     <aside className="guide-related"><h2>Keep editing</h2><Link href={guide.tool}>{guide.label}</Link><Link href="/guides/">Browse all GIF guides</Link></aside>
   </article>;
 }
+
