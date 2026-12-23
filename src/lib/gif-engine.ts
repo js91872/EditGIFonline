@@ -5,6 +5,7 @@ export interface GifFrame {
 }
 
 export interface GifTransformOptions {
+  design?: typeof initialDesign;
   crop?: Crop;
   width?: number;
   height?: number;
@@ -18,7 +19,23 @@ export interface GifTransformOptions {
   loopCount?: number;
 }
 
-export function createSampleFrames(width = 360, height = 220): GifFrame[] {
+export const initialDesign = {
+  caption: "",
+  size: 12,
+  color: "#ffffff",
+  y: 80,
+  turn: 0,
+  mirror: false,
+  flip: false,
+  start: 0,
+  end: 0,
+  removed: [] as number[],
+};
+export function createSampleFrames(
+  width = 360,
+  height = 220,
+  scene = "Sunrise",
+): GifFrame[] {
   const frames: GifFrame[] = [];
   const totalFrames = 18;
   const canvas = document.createElement("canvas");
@@ -30,30 +47,53 @@ export function createSampleFrames(width = 360, height = 220): GifFrame[] {
     const progress = i / totalFrames;
     const angle = progress * Math.PI * 2;
 
-    ctx.fillStyle = "#f1f5f9";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = 1;
-    for (let x = 0; x < width; x += 24) {
+    const disc = (x: number, y: number, r: number, c: string) => {
+      ctx.fillStyle = c;
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    ctx.clearRect(0, 0, width, height);
+    if (scene === "Sunrise") {
+      const sky = ctx.createLinearGradient(0, 0, 0, 180);
+      sky.addColorStop(0, "#5e80ef");
+      sky.addColorStop(1, "#ffbca0");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, width, height);
+      disc(182, 88 + 32 * Math.cos(angle), 36, "#ffea93");
+      for (const [x, y, col] of [
+        [28, 268, "#6159ba"],
+        [332, 252, "#453e93"],
+        [140, 311, "#202455"],
+      ] as const)
+        disc(x, y, 165, col);
+      for (let j = 0; j < 3; j++)
+        disc(
+          55 + 14 * j + 12 * Math.sin(angle),
+          50,
+          10 + (j % 2) * 6,
+          "#fff4ea",
+        );
+    } else if (scene === "Smile") {
+      ctx.fillStyle = "#daedff";
+      ctx.fillRect(0, 0, width, height);
+      const y = 98 + 12 * Math.sin(angle);
+      disc(180, y, 67, "#ffbb35");
+      for (const x of [156, 204]) disc(x, y - 12, i === 8 ? 2 : 7, "#232544");
+      ctx.strokeStyle = "#232544";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(180, y + 4, 26, 0.2, Math.PI - 0.2);
       ctx.stroke();
+    } else {
+      for (let j = 0; j < 3; j++)
+        disc(
+          180 + 62 * Math.cos(angle + (j * 2 * Math.PI) / 3),
+          110 + 62 * Math.sin(angle + (j * 2 * Math.PI) / 3),
+          30,
+          ["#155cef", "#14b8a6", "#ff804e"][j],
+        );
     }
-
-    const cx = width / 2 + Math.cos(angle) * 90;
-    const cy = height / 2 + Math.sin(angle * 2) * 35;
-
-    ctx.fillStyle = "#2563eb";
-    ctx.beginPath();
-    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "600 13px monospace";
-    ctx.fillText(`FRAME ${String(i + 1).padStart(2, "0")} / ${totalFrames}`, 16, 26);
-
     frames.push({
       imageData: ctx.getImageData(0, 0, width, height),
       delayMs: 60,
@@ -65,15 +105,24 @@ export function createSampleFrames(width = 360, height = 220): GifFrame[] {
 
 export function applyTransforms(
   sourceFrames: GifFrame[],
-  opts: GifTransformOptions
+  opts: GifTransformOptions,
 ): GifFrame[] {
   let working = [...sourceFrames];
 
   if (opts.dropEveryNthFrame && opts.dropEveryNthFrame > 1) {
     const step = opts.dropEveryNthFrame;
-    working = working.flatMap((frame, index) => index % step ? [] : [{
-      ...frame, delayMs: sourceFrames.slice(index, index + step).reduce((ms, current) => ms + current.delayMs, 0)
-    }]);
+    working = working.flatMap((frame, index) =>
+      index % step
+        ? []
+        : [
+            {
+              ...frame,
+              delayMs: sourceFrames
+                .slice(index, index + step)
+                .reduce((ms, current) => ms + current.delayMs, 0),
+            },
+          ],
+    );
   }
 
   if (opts.reverse) {
@@ -91,9 +140,24 @@ export function applyTransforms(
 
   const { crop } = opts;
   const { width: sourceW, height: sourceH } = working[0].imageData;
-  const fullFrame = !crop || (crop.x === 0 && crop.y === 0 && crop.width === sourceW && crop.height === sourceH);
-  if (!opts.chromaHex && fullFrame && targetW === sourceW && targetH === sourceH) {
-    return working.map(frame => ({
+  const fullFrame =
+    !crop ||
+    (crop.x === 0 &&
+      crop.y === 0 &&
+      crop.width === sourceW &&
+      crop.height === sourceH);
+  const style = opts.design || initialDesign;
+  if (
+    !style.turn &&
+    !style.flip &&
+    !style.mirror &&
+    !style.caption &&
+    !opts.chromaHex &&
+    fullFrame &&
+    targetW === sourceW &&
+    targetH === sourceH
+  ) {
+    return working.map((frame) => ({
       imageData: frame.imageData,
       delayMs: Math.max(20, Math.round(frame.delayMs / speed)),
     }));
@@ -103,8 +167,9 @@ export function applyTransforms(
   const srcCtx = srcCanvas.getContext("2d")!;
 
   const dstCanvas = document.createElement("canvas");
-  dstCanvas.width = targetW;
-  dstCanvas.height = targetH;
+  dstCanvas.width = style.turn % 2 ? targetH : targetW;
+  dstCanvas.height = style.turn % 2 ? targetW : targetH;
+  const { width: w, height: h } = dstCanvas;
   const dstCtx = dstCanvas.getContext("2d", { willReadFrequently: true })!;
 
   const chromaRgb = opts.chromaHex ? hexToRgb(opts.chromaHex) : null;
@@ -115,11 +180,28 @@ export function applyTransforms(
     srcCanvas.height = frame.imageData.height;
     srcCtx.putImageData(frame.imageData, 0, 0);
 
-    dstCtx.clearRect(0, 0, targetW, targetH);
-    if (crop) dstCtx.drawImage(srcCanvas, crop.x, crop.y, crop.width, crop.height, 0, 0, targetW, targetH);
+    dstCtx.clearRect(0, 0, w, h);
+    dstCtx.save();
+    dstCtx.translate(w / 2, h / 2);
+    dstCtx.scale(style.mirror ? -1 : 1, style.flip ? -1 : 1);
+    dstCtx.rotate((style.turn * Math.PI) / 2);
+    dstCtx.translate(-targetW / 2, -targetH / 2);
+    if (crop)
+      dstCtx.drawImage(
+        srcCanvas,
+        crop.x,
+        crop.y,
+        crop.width,
+        crop.height,
+        0,
+        0,
+        targetW,
+        targetH,
+      );
     else dstCtx.drawImage(srcCanvas, 0, 0, targetW, targetH);
 
-    const outData = dstCtx.getImageData(0, 0, targetW, targetH);
+    dstCtx.restore();
+    let outData = dstCtx.getImageData(0, 0, w, h);
 
     if (chromaRgb) {
       const px = outData.data;
@@ -133,6 +215,24 @@ export function applyTransforms(
       }
     }
 
+    if (style.caption) {
+      if (chromaRgb) dstCtx.putImageData(outData, 0, 0);
+      const size = (h * style.size) / 100;
+      dstCtx.font = "bold " + size + "px sans-serif";
+      dstCtx.textAlign = "center";
+      dstCtx.textBaseline = "middle";
+      dstCtx.lineJoin = "round";
+      dstCtx.lineWidth = size * 0.14;
+      dstCtx.strokeStyle = "#10182f";
+      dstCtx.fillStyle = style.color;
+      const y = Math.min(
+        h - size * 0.6,
+        Math.max(size * 0.6, (h * style.y) / 100),
+      );
+      dstCtx.strokeText(style.caption, w / 2, y, w * 0.92);
+      dstCtx.fillText(style.caption, w / 2, y, w * 0.92);
+      outData = dstCtx.getImageData(0, 0, w, h);
+    }
     return {
       imageData: outData,
       delayMs: Math.max(20, Math.round(frame.delayMs / speed)),
